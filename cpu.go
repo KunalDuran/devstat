@@ -7,7 +7,7 @@ import (
 	"github.com/shirou/gopsutil/cpu"
 )
 
-func cpuUsage() (*CPUInfo, error) {
+func CpuUsage() (*CPUInfo, error) {
 	cpuRates, err := cpu.Percent(time.Second, true)
 	if err != nil {
 		return nil, err

@@ -2,7 +2,7 @@ package devstat
 
 import "net"
 
-func getNetworkInfo() []NetworkInfo {
+func GetNetworkInfo() []NetworkInfo {
 	var netInfos []NetworkInfo
 	interfaces, _ := net.Interfaces()
 	for _, i := range interfaces {

@@ -11,28 +11,28 @@ import (
 
 func Stats() (*ResourceStats, error) {
 	resourceStats := &ResourceStats{}
-	a, e := cpuUsage()
+	a, e := CpuUsage()
 	if e != nil {
 		return nil, e
 	}
 	resourceStats.CPUStats = *a
-	b, e := memoryStats()
+	b, e := MemoryStats()
 	if e != nil {
 		return nil, e
 	}
 	resourceStats.MemStat = *b
-	c, e := diskStats()
+	c, e := DiskStats()
 	if e != nil {
 		return nil, e
 	}
 	resourceStats.DiskStats = c
-	d, e := netStats()
+	d, e := NetStats()
 	if e != nil {
 		return nil, e
 	}
 	resourceStats.NetStat = *d
 
-	resourceStats.NetworkInfo = getNetworkInfo()
+	resourceStats.NetworkInfo = GetNetworkInfo()
 
 	bootTime, _ := host.BootTime()
 	resourceStats.BootTime = bootTime

@@ -7,7 +7,7 @@ import (
 var lastCurrentKBytesSent uint64 = 0
 var lastCurrentKBytesRecv uint64 = 0
 
-func netStats() (*NetStat, error) {
+func NetStats() (*NetStat, error) {
 	isPastStatFound := true
 	if lastCurrentKBytesSent == 0 && lastCurrentKBytesRecv == 0 {
 		isPastStatFound = false
